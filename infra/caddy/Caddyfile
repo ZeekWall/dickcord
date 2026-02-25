@@ -1,0 +1,16 @@
+{$DOMAIN} {
+  tls {$LETSENCRYPT_EMAIL}
+
+  @ws path /ws
+  reverse_proxy @ws api:3001
+
+  handle /api/* {
+    reverse_proxy api:3001
+  }
+
+  handle_path /livekit/* {
+    reverse_proxy livekit:7880
+  }
+
+  reverse_proxy web:5173
+}
